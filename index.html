@@ -1,0 +1,292 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trading diary 2027</title>
+<meta name="claude:search" content="A 2027 trading diary. Track prop firm fees and payouts each month in USD, and journal each trading day with one picture, notes, tags and a discipline rating. Light theme with a P&L calendar.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#15233b;font:16px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:1rem;margin:0}h2{font-size:1.15rem;margin:28px 0 8px}
+.big{font-size:2.6rem;font-weight:800;line-height:1.2}
+.card{background:#fff;border:1px solid #dde4ee;border-radius:14px;padding:12px}
+.g{color:#087f4f}.r{color:#c22f3d}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid #c9d3e1;border-radius:8px;padding:9px;background:#fff;width:100%;min-width:0}
+textarea{min-height:90px;margin-top:8px}
+button{width:auto;cursor:pointer;font-weight:600}
+.main{background:#1d3f8f;color:#fff;border:0;width:100%;margin-top:10px}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center}
+.row small{color:#5b6980}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{padding:4px 0;font-size:.8rem;min-height:48px;width:100%;overflow:hidden}
+.cal button small{display:block;font-size:.65rem}
+.cal .sel{border:2px solid #1d3f8f}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border-radius:20px;padding:5px 11px;font-size:.85rem}
+.chips .on{background:#1d3f8f;color:#fff}
+img{max-width:100%;border-radius:8px;margin-top:8px;display:block}
+table{width:100%;border-collapse:collapse}td{padding:4px 0;border-bottom:1px solid #eef1f6}td+td{text-align:right}
+#msg{position:sticky;bottom:env(safe-area-inset-bottom,0);background:#15233b;color:#fff;padding:10px;border-radius:8px}
+#msg:empty{display:none}
+body{background:#dfe4dc}
+h1,h2{font-family:Caveat,cursive;font-size:1.9rem;margin:0 0 8px}
+#cover{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;width:100%;aspect-ratio:3/4;max-height:80vh;background:#24503f;color:#f4e7c3;border:0;border-left:18px solid #173629;border-radius:6px 20px 20px 6px;box-shadow:5px 6px 0 #f6f3ea,8px 10px 0 #173629;font:600 2.8rem Caveat,cursive}
+#cover small{font:600 .9rem Manrope,sans-serif}
+#page{background:#fffdf6;border-radius:4px 16px 16px 4px;border-left:10px solid #24503f;box-shadow:4px 4px 0 #e8e3d3;padding:16px 14px;transform-origin:left}
+#page .card{background:none;border:0;border-top:1px solid #cdd9e5;border-radius:0;padding:12px 0}
+textarea{font:600 1.35rem/32px Caveat,cursive;min-height:168px;padding:0 6px;background:repeating-linear-gradient(#fffdf6 0 31px,#cdd9e5 31px 32px);background-attachment:local}
+nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0}
+.turn{animation:turn .45s ease-out}@keyframes turn{from{transform:perspective(900px) rotateY(-35deg);opacity:.3}}
+@media(prefers-reduced-motion:reduce){.turn{animation:none}}
+nav>button{flex:none;white-space:nowrap}nav>select{flex:1;width:auto}
+#cover:not([hidden]){width:calc(100% - 8px);margin:max(0px,calc(10dvh - 16px)) 8px 10px 0;padding:16px 16px 16px 0;text-align:center}
+#cover:not([hidden]){background:#fff;color:#1f3d33;border:1px solid #c5ccc4;border-left:18px solid #d5dad3;box-shadow:5px 6px 0 #f6f3ea,8px 10px 0 #b9c1b8}
+#page{border-left-color:#d5dad3}
+.main{display:none}
+#book{position:relative;padding-right:30px}
+#page{padding-bottom:60px;min-height:70vh}
+#tabs{position:absolute;right:0;top:64px;display:grid;gap:5px}
+#tabs button{width:30px;height:58px;padding:0;writing-mode:vertical-rl;font-size:.8rem;border-radius:0 9px 9px 0;border-left:0;background:#eef1ec}
+#tabs .on{background:#1f3d33;color:#fff}
+#prev,#next{position:absolute;bottom:0;width:52px;height:52px;padding:0;border:0;font-size:1.6rem;color:#1f3d33}
+#prev{left:10px;background:linear-gradient(45deg,#dfe4dc 50%,#cfd6cc 50%);border-radius:0 12px 0 0;text-align:left;padding-left:10px}
+#next{right:0;background:linear-gradient(315deg,#dfe4dc 50%,#cfd6cc 50%);border-radius:12px 0 0 0;text-align:right;padding-right:10px}
+main{padding-left:4px;padding-right:4px}
+#book{padding-left:30px}
+.row{grid-template-columns:1.7fr 1.2fr 1fr 32px;gap:4px}
+.row small{white-space:nowrap;font-size:.75rem}
+.row input,.row button{padding-left:6px;padding-right:6px}
+#cover:not([hidden]){width:calc(100% - 32px);margin-left:12px;margin-right:20px}
+#mT{display:none}
+#head{display:flex;align-items:center;gap:4px;margin-right:52px;font-family:Caveat,cursive}
+#head button{border:0;background:none;padding:0 8px;font-size:2rem;color:#1f3d33}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+#grid button{font:600 1.4rem Caveat,cursive;padding:4px}
+#shut{position:absolute;top:-10px;right:18px;z-index:2;width:34px;height:92px;padding:0 0 10px;border:0;border-radius:0;background:#b3303f;color:#fff;font-size:.8rem;writing-mode:vertical-rl;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+#book.closing{animation:shut .55s ease-in forwards;transform-origin:right center;pointer-events:none}
+@keyframes shut{to{transform:perspective(900px) rotateY(88deg);opacity:.2}}
+.settle{animation:settle .35s ease-out}@keyframes settle{from{transform:scale(1.05);opacity:.3}}
+#cover:not([hidden]){position:relative;aspect-ratio:auto;height:82dvh;max-height:none;margin-top:8px}
+#pirate{position:absolute;right:18px;bottom:14px;font:400 2rem/1 system-ui,sans-serif}
+#cover:not([hidden]){height:76dvh;margin-bottom:76px}
+#cover small{position:absolute;top:calc(100% + 26px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 22px;border-radius:24px;background:#1f3d33;color:#fff}
+#book{padding:0 8px}
+#tabs{position:static;display:flex;gap:4px;margin-bottom:18px}
+#tabs button{flex:1;width:auto;height:36px;writing-mode:horizontal-tb;border-radius:9px;border:1px solid #c9d3e1}
+#page h2,#page .big,#status,#net,#mNet+p{text-align:center}
+#page h2{padding:0 40px}
+#head{justify-content:center;margin:0 48px}
+#toQ,#toM,#clear,#add{display:block;margin-left:auto;margin-right:auto}
+#page{touch-action:pan-y pinch-zoom}
+#prev,#next{width:44px;height:44px;bottom:4px;background:none;border-radius:0;text-align:center;padding:0;font-size:1.5rem;color:#8a968d}
+#prev{left:14px}#next{right:6px}
+#tabs button{font-size:.7rem;padding:0;min-width:0}#tabs button:nth-child(6){flex:1.7}
+#bk{text-align:center}
+[hidden]{display:none!important}
+</style></head><body><main>
+<button id="cover">Not a Journal<span>2027</span><small>Tap to open</small><b id="pirate" aria-hidden="true">☠︎</b></button>
+<div id="book" hidden><select id="month" hidden></select>
+<div id="tabs"><button>Rules</button><button>Q1</button><button>Q2</button><button>Q3</button><button>Q4</button><button>Backup</button><button>Year</button></div>
+<div style="position:relative"><button id="shut" aria-label="Close the book">Close</button><div id="page"><div id="head"><button id="mPrev" aria-label="Previous month">‹</button><button id="mName" aria-label="Choose month"></button><button id="mNext" aria-label="Next month">›</button></div><div id="grid" hidden></div>
+<section id="rules"><h2>My trading rules</h2><textarea id="ruleText" style="min-height:384px" placeholder="Max loss per day, max trades, when to stop"></textarea></section>
+<section id="bk"><h2>Backup</h2><p id="last" style="text-align:center"></p><button id="backup">Back up</button> <label>Restore from a backup file<input id="restore" type="file" accept=".json,application/json"></label></section>
+<section id="money"><h2 id="qT"></h2><div class="card"><div class="row"><small>Firm</small><small>Invested $</small><small>Payout $</small><span></span></div><div id="firms"></div><button id="add">Add firm</button><button class="main" id="saveF">Save firms</button><p id="net"></p></div>
+</section>
+<section id="mon"><h2 id="mT"></h2><p class="big" id="mNet" style="margin:0"></p><p style="margin:0 0 10px">Net trading P&amp;L this month</p><button id="toQ" style="margin-bottom:12px">Quarterly investments</button><div class="card"><div class="cal" id="cal"></div><p id="habits" style="white-space:pre-line;margin:12px 0 0"></p><button id="clear" style="margin-top:12px">Clear this month’s trades</button></div>
+<h2>Month review</h2><div class="card"><textarea id="good" placeholder="What worked"></textarea><textarea id="fix" placeholder="What to fix"></textarea><button class="main" id="saveR">Save review</button></div>
+</section>
+<section id="day"><button id="toM" style="margin-bottom:12px">Back to month</button><h2 id="dayT"></h2>
+<div class="card">
+<select id="firm" aria-label="Prop firm" style="margin-bottom:8px"></select><input id="pnl" type="number" step="0.01" placeholder="Day’s trading P&L in USD (e.g. -120)">
+<div class="chips" id="tags"></div>
+<div class="chips" id="rate"></div>
+<textarea id="note" placeholder="What did you trade, and why?"></textarea>
+<label>Picture<input id="file" type="file" accept="image/*"></label><div id="pic"></div>
+<button class="main" id="saveD">Save day</button></div>
+</section>
+<section id="sum"><h2>Year in review</h2><div class="big" id="total"></div><div id="status"></div><div class="card"><table id="year"></table></div></section>
+</div><button id="prev" aria-label="Previous page">‹</button><button id="next" aria-label="Next page">›</button></div></div>
+<p id="msg" role="status"></p>
+</main><script>
+const store=new Promise((ok,no)=>{const q=indexedDB.open('not-a-journal',1);q.onupgradeneeded=()=>q.result.createObjectStore('docs');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+async function tx(mode,work){const d=await store;return new Promise((ok,no)=>{const t=d.transaction('docs',mode),r=work(t.objectStore('docs'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)})}
+async function readAll(){const d=await store;return new Promise((ok,no)=>{const out={},q=d.transaction('docs').objectStore('docs').openCursor();q.onsuccess=()=>{const c=q.result;if(c){out[c.key]=c.value;c.continue()}else ok(out)};q.onerror=()=>no(q.error)})}
+async function shrink(f){const i=await createImageBitmap(f),k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return{id:c.toDataURL('image/jpeg',.8)}}
+const local={db:{collection:()=>({get:async()=>({docs:Object.entries(await readAll()).map(([id,v])=>({id,data:()=>v}))}),doc:id=>({set:v=>tx('readwrite',o=>o.put(v,id))})})},user:{id:async()=>'me'},assets:{upload:shrink}};
+navigator.storage?.persist?.();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TAGS=['Followed plan','Revenge trade','Overtraded','FOMO entry','Moved stop'];
+const now=new Date();
+let m=now.getFullYear()==2027?now.getMonth():0, sel, db, assets, base, ready=false;
+let months={}, days={}, qs={}, draft={}, view='money', dirty=false, warned=false;
+const Q=()=>Math.floor(m/3);
+const firmsOf=q=>qs[q]?.firms||[0,1,2].flatMap(i=>months[q*3+i]?.firms||[]);
+const pages=[['rules',0],...names.flatMap((n,i)=>(i%3?[]:[['money',i]]).concat([['mon',i]])),['bk',11],['sum',11]];
+let timer, extra={}, queue=Promise.resolve();
+function flush(){
+  clearTimeout(timer);if(!dirty)return;dirty=false;
+  if(view=='money')$('saveF').onclick();
+  else if(view=='mon')$('saveR').onclick();
+  else if(view=='day')saveDay();
+  else if(view=='rules')save('rules',0,{text:$('ruleText').value},extra);
+}
+function touch(){dirty=true;clearTimeout(timer);timer=setTimeout(flush,900)}
+function leave(){flush();return true}
+function show(v){view=v;['rules','money','mon','day','bk','sum'].forEach(i=>$(i).hidden=i!=v);$('month').value=m;$('mName').textContent=names[m];$('head').style.visibility=v=='rules'||v=='bk'||v=='sum'?'hidden':'';$('grid').hidden=true;const on=v=='rules'?0:v=='bk'?5:v=='sum'?6:Q()+1;[...$('tabs').children].forEach((t,i)=>t.classList.toggle('on',i==on));const p=$('page');p.classList.remove('turn');void p.offsetWidth;p.classList.add('turn')}
+function go(v,i){if(!leave())return;m=i;openMonth();show(v)}
+function step(d){
+  if(view=='day'){const t=new Date(sel+'T12:00');t.setDate(t.getDate()+d);if(t.getFullYear()!=2027||!leave())return;m=t.getMonth();openMonth();openDay(key(t.getDate()));return show('day')}
+  const p=pages[pages.findIndex(x=>x[0]==view&&(view=='sum'||view=='bk'||view=='rules'||x[1]==m))+d];if(p)go(...p);
+}
+const usd=n=>(n<0?'-':n>0?'+':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cls=n=>n>0?'g':n<0?'r':'';
+const word=n=>n>0?'You are green':n<0?'You are red':'Break even';
+const el=(tag,text,c)=>{const e=document.createElement(tag);e.textContent=text||'';if(c)e.className=c;return e};
+const key=d=>'2027-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+const net=q=>firmsOf(q).reduce((s,f)=>s+(+f.out||0)-(+f.in||0),0);
+function say(t){$('msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').textContent='',5000)}
+
+function firmRow(f={}){
+  const row=el('div','','row');
+  ['name','in','out'].forEach(k=>{const i=el('input');i.dataset.k=k;i.setAttribute('aria-label',k=='name'?'Firm':k=='in'?'Invested':'Payout');if(k!='name'){i.type='number';i.step='0.01';i.min='0'}i.value=f[k]??'';row.append(i)});
+  const x=el('button','×');x.setAttribute('aria-label','Remove firm');x.onclick=()=>row.remove();row.append(x);$('firms').append(row);
+}
+function totals(){
+  let all=0;$('year').replaceChildren();
+  const sum=(q,k)=>firmsOf(q).reduce((s,f)=>s+(+f[k]||0),0),money=n=>usd(n).replace('+','');
+  let tin=0,tout=0;
+  const line=(cells,c)=>{const tr=el('tr');cells.forEach((t,j)=>tr.append(el('td',t,j==3?c:'')));$('year').append(tr)};
+  line(['','Invested','Payout','Net']);
+  ['Q1','Q2','Q3','Q4'].forEach((n,i)=>{const v=net(i),a=sum(i,'in'),b=sum(i,'out');all+=v;tin+=a;tout+=b;line([n,money(a),money(b),usd(v)],cls(v))});
+  line(['Total',money(tin),money(tout),usd(all)],cls(all));$('year').style.fontSize='.8rem';$('year').lastChild.style.fontWeight=800;
+  $('total').textContent=usd(all);$('total').className='big '+cls(all);
+  if(ready)$('status').textContent=word(all)+' on prop firms in 2027';
+  const v=net(Q());$('net').style.whiteSpace='pre-line';$('net').textContent='Total invested: '+money(sum(Q(),'in'))+'\nTotal payouts: '+money(sum(Q(),'out'))+'\nQ'+(Q()+1)+' net: '+usd(v)+'. '+word(v)+'.';$('net').className=cls(v);
+  
+}
+function calendar(){
+  const mv=Object.entries(days).filter(([k])=>k.startsWith(key(1).slice(0,8))).reduce((s,[,x])=>s+(+x.pnl||0),0);
+  $('mNet').textContent=usd(mv);$('mNet').className='big '+cls(mv);
+  $('habits').textContent=TAGS.map(t=>{const d=Object.entries(days).filter(([k,x])=>k.startsWith(key(1).slice(0,8))&&x.tags?.includes(t));return t+': '+d.length+(d.length==1?' day, ':' days, ')+usd(d.reduce((s,[,x])=>s+(+x.pnl||0),0))}).join('\n');
+  const c=$('cal');c.replaceChildren(...['Mo','Tu','We','Th','Fr','Sa','Su'].map(d=>el('small',d)));
+  for(let i=(new Date(2027,m,1).getDay()+6)%7;i>0;i--)c.append(el('span'));
+  for(let d=1;d<=new Date(2027,m+1,0).getDate();d++){
+    const x=days[key(d)],b=el('button',d,key(d)==sel?'sel':'');
+    if(x){const v=+x.pnl||0;b.append(el('small',x.pnl===''?'✓':(v>0?'+':'')+Math.round(v),cls(v)))}
+    b.onclick=()=>{if(!leave())return;openDay(key(d));show('day')};c.append(b);
+  }
+}
+function chips(){
+  $('tags').replaceChildren(...TAGS.map(t=>{const b=el('button',t,draft.tags.includes(t)?'on':'');b.onclick=()=>{draft.tags=draft.tags.includes(t)?draft.tags.filter(y=>y!=t):[...draft.tags,t];chips()};return b}));
+  $('rate').replaceChildren(el('span','Discipline'),...[1,2,3,4,5].map(n=>{const b=el('button',n,draft.rate==n?'on':'');b.onclick=()=>{draft.rate=n;chips()};return b}));
+}
+function picture(src){$('pic').replaceChildren();if(src){const i=el('img');i.src=src;i.alt='Trade picture';$('pic').append(i)}}
+function openDay(k){
+  sel=k;const x=days[k]||{};draft={tags:[...(x.tags||[])],rate:x.rate||0,photo:x.photo||''};
+  $('dayT').textContent=+k.slice(8)+' '+names[m]+' journal';
+  const list=[...new Set([0,1,2,3].flatMap(firmsOf).map(f=>f.name).concat(x.firm).filter(Boolean))];
+  $('firm').replaceChildren(new Option('Select prop firm',''),...list.map(n=>new Option(n,n)));$('firm').value=x.firm||'';
+  $('pnl').value=x.pnl??'';$('note').value=x.note||'';$('file').value='';
+  picture(draft.photo);chips();calendar();
+}
+function openMonth(){
+  const x=months[m]||{},f=firmsOf(Q());$('firms').replaceChildren();(f.length?f:[{}]).forEach(firmRow);
+  $('qT').textContent='Quarter '+(Q()+1)+': '+names[Q()*3]+' to '+names[Q()*3+2];$('mT').textContent=names[m];
+  $('good').value=x.good||'';$('fix').value=x.fix||'';
+  openDay(key(1));totals();
+}
+function save(col,id,data,store){
+  if(!ready)return;
+  store[id]=data;totals();calendar();
+  queue=queue.then(()=>db.collection(base).doc(col+'-'+id).set(data)).then(()=>say('Saved'),()=>say('Not saved. Check your connection, then edit again.'));
+}
+const dayData=()=>({firm:$('firm').value,tags:draft.tags,rate:draft.rate,photo:draft.photo,pnl:$('pnl').value,note:$('note').value});
+const saveDay=()=>save('day',sel,dayData(),days);
+$('saveF').onclick=()=>{const firms=[...$('firms').children].map(r=>Object.fromEntries([...r.querySelectorAll('input')].map(n=>[n.dataset.k,n.value]))).filter(f=>f.name||f.in||f.out);save('quarter',Q(),{firms},qs)};
+$('saveR').onclick=()=>save('month',m,{...months[m],good:$('good').value,fix:$('fix').value},months);
+$('add').onclick=()=>firmRow();
+$('file').onchange=async()=>{
+  const f=$('file').files[0],k=sel;if(!f||!ready)return;
+  if(!assets)return say('Pictures can’t be saved in this view.');
+  picture(URL.createObjectURL(f));say('Uploading picture…');
+  try{
+    const id=(await assets.upload(f)).id;
+    if(sel==k){draft.photo=id;saveDay()}else save('day',k,{tags:[],rate:0,pnl:'',note:'',...days[k],photo:id},days);
+  }catch(e){say('Picture not uploaded. Try a smaller image.')}
+};
+$('month').append(...names.map((n,i)=>new Option(n+' 2027',i)));$('month').onchange=()=>{const i=+$('month').value;go('mon',i);$('month').value=m};
+$('cover').onclick=()=>{$('cover').hidden=true;$('book').hidden=false;show(view)};
+[...$('tabs').children].forEach((t,i)=>t.onclick=()=>go(i==0?'rules':i==5?'bk':i==6?'sum':'money',i==0?0:i>4?11:(i-1)*3));
+let armed=0;
+$('clear').onclick=()=>{
+  if(!ready)return;
+  if(Date.now()-armed>4000){armed=Date.now();return say('This permanently deletes '+names[m]+'’s daily entries. Tap again to confirm.')}
+  armed=0;
+  Object.keys(days).filter(k=>k.startsWith(key(1).slice(0,8))).forEach(k=>{delete days[k];queue=queue.then(()=>db.collection(base).doc('day-'+k).set({})).then(()=>say('Cleared'),()=>say('Not cleared. Check your connection and try again.'))});
+  openDay(key(1));totals();
+};
+let sx=null,sy=0;
+$('page').addEventListener('touchstart',e=>{sx=e.touches.length>1||e.target.closest('input,textarea,select')?null:e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('page').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))step(dx<0?1:-1)});
+const lastText=()=>{let d;try{d=localStorage.getItem('lastBackup')}catch(e){}$('last').textContent=d?'Last backup: '+d:'No backup yet'};
+lastText();
+$('backup').onclick=async()=>{
+  if(!ready)return;flush();await queue;
+  const d=new Date().toLocaleDateString('en-CA'),name='not-a-journal-'+d+'.json',data=JSON.stringify({app:'not-a-journal',docs:await readAll()});
+  const host=await window.claude?.use('downloads');
+  if(host){try{await host.save({filename:name,data})}catch(e){return say('Backup not saved.')}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;a.click()}
+  try{localStorage.setItem('lastBackup',d)}catch(e){}lastText();
+};
+let pick='';
+$('restore').onchange=async()=>{
+  const f=$('restore').files[0];if(!f||!ready)return;
+  try{
+    const x=JSON.parse(await f.text());if(x.app!='not-a-journal'||!x.docs)throw 0;
+    if(f.name!=pick){pick=f.name;say('This replaces everything. Choose '+f.name+' again to confirm.')}else{flush();await queue;await tx('readwrite',o=>{o.clear();for(const [k,v] of Object.entries(x.docs))o.put(v,k)});location.reload()}
+  }catch(e){say('Couldn’t restore that file. Pick a Not a Journal backup.')}
+  $('restore').value='';
+};
+$('toQ').onclick=()=>go('money',m-m%3);
+$('toM').onclick=()=>go('mon',m);
+$('shut').onclick=()=>{
+  flush();const b=$('book'),c=$('cover');if(!c.hidden)return;
+  scrollTo(0,0);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.hidden=true;c.hidden=false;return}
+  b.hidden=true;c.hidden=false;const r=c.getBoundingClientRect();b.hidden=false;
+  const p=$('page').getBoundingClientRect(),hint=c.querySelector('small');hint.style.visibility='hidden';
+  Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',zIndex:5,transformOrigin:'left center'});
+  b.style.pointerEvents='none';
+  const fit='translate('+(r.left-p.left)+'px,'+(r.top-p.top)+'px) scale('+r.width/p.width+','+r.height/p.height+')';
+  const run=(e,k)=>e.animate(k,{duration:1200,easing:'ease-in-out',fill:'forwards'});
+  const all=[run($('page'),[{transformOrigin:'0 0',transform:'none'},{transformOrigin:'0 0',transform:fit,offset:.35},{transformOrigin:'0 0',transform:fit}]),
+    ...[$('tabs'),$('shut'),$('prev'),$('next')].map(e=>run(e,[{opacity:1},{opacity:0,offset:.25},{opacity:0}]))];
+  const a=run(c,[{opacity:0,transform:'perspective(1400px) rotateY(-90deg)'},{opacity:0,transform:'perspective(1400px) rotateY(-90deg)',offset:.34},{opacity:1,transform:'perspective(1400px) rotateY(-88deg)',filter:'brightness(.82)',offset:.36},{opacity:1,transform:'perspective(1400px) rotateY(0deg)',filter:'brightness(1)'}]);
+  a.onfinish=()=>{b.hidden=true;all.forEach(x=>x.cancel());b.style.pointerEvents='';hint.style.visibility='';c.removeAttribute('style');a.cancel()};
+};
+$('mPrev').onclick=()=>{if(m>0)go('mon',m-1)};
+$('mNext').onclick=()=>{if(m<11)go('mon',m+1)};
+$('mName').onclick=()=>{$('grid').hidden=!$('grid').hidden};
+$('grid').append(...names.map((n,i)=>{const b=el('button',n.slice(0,3));b.onclick=()=>go('mon',i);return b}));
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('page').addEventListener('input',e=>{if(e.target.type!='file')touch()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+$('page').inert=true;
+$('page').addEventListener('click',e=>{if(e.target.closest('.chips button,.row button'))touch()},true);
+m-=m%3;openMonth();view='rules';
+(async()=>{
+  try{
+    const c={use:async n=>local[n]};$('status').textContent='Loading your diary…';
+    const [d,u,a]=await Promise.all(['db','user','assets'].map(n=>c.use(n)));
+    db=d;assets=a;base='data/users/'+await u.id();
+    const s=await db.collection(base).get();
+    s.docs.forEach(x=>{const [t,...r]=x.id.split('-');(t=='day'?days:t=='quarter'?qs:t=='rules'?extra:months)[r.join('-')]=x.data()});
+    for(const k in days)if(!Object.keys(days[k]).length)delete days[k];
+    ready=true;$('page').inert=false;$('ruleText').value=extra[0]?.text||'';const k=sel;openMonth();if(view=='day')openDay(k);
+  }catch(e){$('status').textContent='Your diary couldn’t load, so saving is off. Open it in a normal (not private) browser window and reload.'}
+})();
+</script></body></html>
